@@ -1,191 +1,167 @@
 import * as THREE from 'three';
 
-export function initDrinkShowcase(containerEl, drinks) {
-  if (!containerEl || !Array.isArray(drinks) || drinks.length === 0) return;
+export function initDrinkShowcase(drinks) {
+  const canvasHost = document.getElementById('showcase-canvas');
+  const prevBtn = document.getElementById('showcase-prev');
+  const nextBtn = document.getElementById('showcase-next');
+  const nameEl = document.getElementById('showcase-name');
+  const tagsEl = document.getElementById('showcase-tags');
+  const descEl = document.getElementById('showcase-desc');
+  const priceEl = document.getElementById('showcase-price');
+  const indexEl = document.getElementById('showcase-index');
 
-  const canvasHost = containerEl.querySelector('#showcase-canvas');
-  const prevBtn = containerEl.querySelector('#showcase-prev');
-  const nextBtn = containerEl.querySelector('#showcase-next');
-  const nameEl = containerEl.querySelector('#showcase-name');
-  const tagsEl = containerEl.querySelector('#showcase-tags');
-  const descEl = containerEl.querySelector('#showcase-desc');
-  const priceEl = containerEl.querySelector('#showcase-price');
-  const indexEl = containerEl.querySelector('#showcase-index');
-
-  const DRINK_COLORS = {
-    拾光金萱: { liquid: 0xd9b86c, topping: 'ice' },
-    紅玉十八號: { liquid: 0x9b3e24, topping: 'ice' },
-    文山青茶: { liquid: 0xc2cf7a, topping: 'ice' },
-    柚香四季春: { liquid: 0xd9735b, topping: 'ice' },
-    青檸桂花烏龍: { liquid: 0xc9b44a, topping: 'ice' },
-    洛神桑椹露: { liquid: 0x87283c, topping: 'ice' },
-    紅玉歐蕾: { liquid: 0xc89f78, topping: 'pearl' },
-    焙茶鮮奶: { liquid: 0xa68966, topping: 'pearl' },
-  };
+  if (!canvasHost || !Array.isArray(drinks) || drinks.length === 0) return;
 
   // Scene
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xf4efe7);
+  scene.background = new THREE.Color(0x131c31);
 
-  const width = canvasHost.clientWidth || 360;
+  const width = canvasHost.clientWidth || 340;
   const height = canvasHost.clientHeight || 360;
 
   const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 50);
-  camera.position.set(0, 1.85, 5.8);
-  camera.lookAt(0, 0.85, 0);
+  camera.position.set(0, 1.9, 5.9);
+  camera.lookAt(0, 0.95, 0);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setSize(width, height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   canvasHost.appendChild(renderer.domElement);
 
-  // Lights
-  const hemi = new THREE.HemisphereLight(0xfffcf5, 0xd8cfc2, 0.95);
+  // Midnight studio lighting
+  const hemi = new THREE.HemisphereLight(0xf6efe6, 0x1e293b, 0.78);
   scene.add(hemi);
 
-  const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
-  keyLight.position.set(4, 6, 5);
+  const keyLight = new THREE.SpotLight(0xffd7b0, 1.9);
+  keyLight.position.set(3.5, 6.5, 4.5);
   scene.add(keyLight);
 
-  const rimLight = new THREE.DirectionalLight(0xf7e6cf, 0.6);
-  rimLight.position.set(-4, 3, -4);
+  const rimLight = new THREE.DirectionalLight(0x60a5fa, 0.7);
+  rimLight.position.set(-4, 3, -3.5);
   scene.add(rimLight);
 
-  // Minimalist studio pedestal
+  // Dark pedestal with caramel ring
   const pedestal = new THREE.Mesh(
-    new THREE.CylinderGeometry(1.55, 1.65, 0.24, 48),
-    new THREE.MeshStandardMaterial({ color: 0xfffdf9, roughness: 0.55, metalness: 0.04 })
+    new THREE.CylinderGeometry(1.55, 1.7, 0.24, 48),
+    new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.42, metalness: 0.25 })
   );
   pedestal.position.y = -0.12;
   scene.add(pedestal);
 
   const pedestalRing = new THREE.Mesh(
-    new THREE.TorusGeometry(1.55, 0.02, 12, 64),
-    new THREE.MeshStandardMaterial({ color: 0xd8c9b8, roughness: 0.5 })
+    new THREE.TorusGeometry(1.55, 0.025, 14, 64),
+    new THREE.MeshStandardMaterial({
+      color: 0xc68b59,
+      emissive: 0xc68b59,
+      emissiveIntensity: 0.35,
+      roughness: 0.3,
+    })
   );
   pedestalRing.rotation.x = Math.PI / 2;
-  pedestalRing.position.y = 0;
+  pedestalRing.position.y = 0.01;
   scene.add(pedestalRing);
 
-  // Cup pivot group for rotation
+  // Cup pivot group
   const cupGroup = new THREE.Group();
-  cupGroup.position.y = 0.02;
+  cupGroup.position.y = 0.03;
   scene.add(cupGroup);
 
   // Outer clear cup
-  const cupGeo = new THREE.CylinderGeometry(0.84, 0.62, 2.2, 40, 1, false);
-  const cupMat = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff,
-    roughness: 0.12,
-    metalness: 0.0,
-    transparent: true,
-    opacity: 0.28,
-    transmission: 0.5,
-  });
-  const cupOuter = new THREE.Mesh(cupGeo, cupMat);
-  cupOuter.position.y = 1.1;
+  const cupOuter = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.86, 0.62, 2.25, 40),
+    new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      roughness: 0.1,
+      transparent: true,
+      opacity: 0.24,
+      transmission: 0.45,
+    })
+  );
+  cupOuter.position.y = 1.12;
   cupGroup.add(cupOuter);
 
-  // Liquid inside
-  const liquidGeo = new THREE.CylinderGeometry(0.76, 0.56, 1.72, 40);
+  // Main tea liquid
   const liquidMat = new THREE.MeshStandardMaterial({
-    color: 0xd9b86c,
-    roughness: 0.28,
-    metalness: 0.04,
+    color: 0xc68b59,
+    roughness: 0.25,
+    metalness: 0.05,
   });
-  const liquidMesh = new THREE.Mesh(liquidGeo, liquidMat);
-  liquidMesh.position.y = 0.89;
+  const liquidMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.76, 0.56, 1.48, 40), liquidMat);
+  liquidMesh.position.y = 0.78;
   cupGroup.add(liquidMesh);
 
-  // Wood lid
-  const lid = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.9, 0.88, 0.18, 40),
-    new THREE.MeshStandardMaterial({ color: 0x8c6a4a, roughness: 0.6, metalness: 0.05 })
+  // Layered thick cream foam (top)
+  const foamMesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.81, 0.76, 0.42, 40),
+    new THREE.MeshStandardMaterial({ color: 0xf6efe6, roughness: 0.55 })
   );
-  lid.position.y = 2.26;
+  foamMesh.position.y = 1.72;
+  cupGroup.add(foamMesh);
+
+  // Pearls
+  const pearlGroup = new THREE.Group();
+  const pearlMat = new THREE.MeshStandardMaterial({ color: 0x26140c, roughness: 0.2 });
+  for (let i = 0; i < 12; i += 1) {
+    const p = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 14), pearlMat);
+    const angle = (i / 12) * Math.PI * 2;
+    const rad = i % 2 === 0 ? 0.37 : 0.2;
+    p.position.set(Math.cos(angle) * rad, 0.18 + (i % 3) * 0.08, Math.sin(angle) * rad);
+    pearlGroup.add(p);
+  }
+  cupGroup.add(pearlGroup);
+
+  // Lid & straw
+  const lid = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.92, 0.89, 0.16, 40),
+    new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.35, metalness: 0.35 })
+  );
+  lid.position.y = 2.3;
   cupGroup.add(lid);
 
-  const lidRim = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.82, 0.82, 0.08, 40),
-    new THREE.MeshStandardMaterial({ color: 0x6f5136, roughness: 0.65 })
-  );
-  lidRim.position.y = 2.38;
-  cupGroup.add(lidRim);
-
-  // Straw
   const straw = new THREE.Mesh(
     new THREE.CylinderGeometry(0.055, 0.055, 1.3, 16),
-    new THREE.MeshStandardMaterial({ color: 0x2f4838, roughness: 0.4 })
+    new THREE.MeshStandardMaterial({ color: 0xc68b59, roughness: 0.35 })
   );
   straw.position.set(0.18, 2.55, 0);
   straw.rotation.z = -0.12;
   cupGroup.add(straw);
 
-  // Ice cubes
-  const iceGroup = new THREE.Group();
-  const iceMat = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
-    transparent: true,
-    opacity: 0.68,
-    roughness: 0.15,
-  });
-  for (let i = 0; i < 6; i += 1) {
-    const cube = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.24, 0.26), iceMat);
-    const angle = (i / 6) * Math.PI * 2;
-    cube.position.set(Math.cos(angle) * 0.34, 1.68 + (i % 2) * 0.08, Math.sin(angle) * 0.34);
-    cube.rotation.set(i * 0.4, i * 0.7, i * 0.3);
-    iceGroup.add(cube);
-  }
-  cupGroup.add(iceGroup);
-
-  // Pearls (shown for milk teas)
-  const pearlGroup = new THREE.Group();
-  const pearlMat = new THREE.MeshStandardMaterial({ color: 0x2b1a12, roughness: 0.25 });
-  for (let i = 0; i < 10; i += 1) {
-    const p = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 14), pearlMat);
-    const angle = (i / 10) * Math.PI * 2;
-    const rad = i % 2 === 0 ? 0.38 : 0.2;
-    p.position.set(Math.cos(angle) * rad, 0.18 + (i % 3) * 0.08, Math.sin(angle) * rad);
-    pearlGroup.add(p);
-  }
-  pearlGroup.visible = false;
-  cupGroup.add(pearlGroup);
-
-  // Dynamic label texture wrapped around cup
+  // Dynamic label
   const labelCanvas = document.createElement('canvas');
   labelCanvas.width = 512;
   labelCanvas.height = 192;
   const labelCtx = labelCanvas.getContext('2d');
   const labelTexture = new THREE.CanvasTexture(labelCanvas);
 
-  const labelGeo = new THREE.CylinderGeometry(0.815, 0.745, 0.74, 48, 1, true, -Math.PI * 0.36, Math.PI * 0.72);
-  const labelMat = new THREE.MeshStandardMaterial({
-    map: labelTexture,
-    roughness: 0.6,
-    transparent: true,
-    side: THREE.DoubleSide,
-  });
-  const labelMesh = new THREE.Mesh(labelGeo, labelMat);
-  labelMesh.position.y = 1.18;
+  const labelMesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.835, 0.76, 0.74, 48, 1, true, -Math.PI * 0.36, Math.PI * 0.72),
+    new THREE.MeshStandardMaterial({
+      map: labelTexture,
+      roughness: 0.55,
+      transparent: true,
+      side: THREE.DoubleSide,
+    })
+  );
+  labelMesh.position.y = 1.15;
   cupGroup.add(labelMesh);
 
   function updateLabel(drinkName) {
     labelCtx.clearRect(0, 0, labelCanvas.width, labelCanvas.height);
-    labelCtx.fillStyle = '#f7f4ef';
+    labelCtx.fillStyle = '#0f172a';
     labelCtx.fillRect(0, 0, labelCanvas.width, labelCanvas.height);
-    labelCtx.strokeStyle = '#8c6a4a';
+    labelCtx.strokeStyle = '#c68b59';
     labelCtx.lineWidth = 6;
     labelCtx.strokeRect(10, 10, labelCanvas.width - 20, labelCanvas.height - 20);
 
-    labelCtx.fillStyle = '#2f4838';
-    labelCtx.font = 'bold 54px "Noto Serif TC", Georgia, serif';
+    labelCtx.fillStyle = '#f6efe6';
+    labelCtx.font = 'bold 50px "Noto Serif TC", Georgia, serif';
     labelCtx.textAlign = 'center';
     labelCtx.textBaseline = 'middle';
     labelCtx.fillText(drinkName, labelCanvas.width / 2, 82);
 
-    labelCtx.fillStyle = '#8c6a4a';
-    labelCtx.font = '500 24px "Noto Sans TC", sans-serif';
-    labelCtx.fillText('拾茶所 SHIH TEA', labelCanvas.width / 2, 138);
+    labelCtx.fillStyle = '#c68b59';
+    labelCtx.font = '500 22px "Noto Sans TC", sans-serif';
+    labelCtx.fillText('夜飲社 NOCTEA', labelCanvas.width / 2, 138);
 
     labelTexture.needsUpdate = true;
   }
@@ -199,10 +175,10 @@ export function initDrinkShowcase(containerEl, drinks) {
   function showDrink(idx) {
     currentIndex = (idx + drinks.length) % drinks.length;
     const drink = drinks[currentIndex];
-    const style = DRINK_COLORS[drink.name] || { liquid: 0xd9b86c, topping: 'ice' };
 
-    liquidMat.color.setHex(style.liquid);
-    pearlGroup.visible = style.topping === 'pearl';
+    liquidMat.color.set(drink.color);
+    foamMesh.visible = drink.foam;
+    pearlGroup.visible = drink.pearls;
     updateLabel(drink.name);
 
     nameEl.textContent = drink.name;
@@ -211,14 +187,12 @@ export function initDrinkShowcase(containerEl, drinks) {
     tagsEl.innerHTML = drink.tags.map((t) => `<span class="tag">${t}</span>`).join('');
     indexEl.textContent = `${currentIndex + 1} / ${drinks.length}`;
 
-    // Gentle spin cue when switching
     targetRotY += Math.PI * 2;
   }
 
   prevBtn.addEventListener('click', () => showDrink(currentIndex - 1));
   nextBtn.addEventListener('click', () => showDrink(currentIndex + 1));
 
-  // Free 360° drag rotation
   canvasHost.addEventListener('pointerdown', (e) => {
     isDragging = true;
     lastPointerX = e.clientX;
@@ -232,15 +206,15 @@ export function initDrinkShowcase(containerEl, drinks) {
     targetRotY += dx * 0.012;
   });
 
-  function stopDrag() {
+  const stopDrag = () => {
     isDragging = false;
-  }
+  };
   canvasHost.addEventListener('pointerup', stopDrag);
   canvasHost.addEventListener('pointercancel', stopDrag);
   canvasHost.addEventListener('pointerleave', stopDrag);
 
   function handleResize() {
-    const w = canvasHost.clientWidth || 360;
+    const w = canvasHost.clientWidth || 340;
     const h = canvasHost.clientHeight || 360;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();

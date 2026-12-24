@@ -1,93 +1,90 @@
 import './style.css';
-import { initCatchGame } from './catch-game.js';
 import { initDrinkShowcase } from './drink-showcase.js';
+import { initRunnerGame } from './runner-game.js';
 
 const drinks = [
   {
-    name: '拾光金萱',
-    category: 'tea',
-    desc: '南投杉林溪金萱原葉，淡雅奶香與清甜回甘，推薦無糖品飲。',
-    priceM: 40,
-    priceL: 45,
-    tags: ['招牌'],
+    name: '琥珀海鹽奶蓋',
+    desc: '深焙烏龍茶湯覆蓋厚實海鹽奶蓋，鹹甜交織、尾韻乾淨。',
+    priceM: 65,
+    priceL: 75,
+    tags: ['厚奶蓋', '招牌'],
+    color: '#b8743c',
+    foam: true,
+    pearls: false,
+    quote: '今晚適合放慢節奏，讓溫柔的鹹甜陪你收尾。',
   },
   {
-    name: '紅玉十八號',
-    category: 'tea',
-    desc: '魚池鄉台茶十八號，散發自然肉桂與薄荷清香，茶韻圓潤。',
-    priceM: 45,
-    priceL: 55,
-    tags: ['招牌'],
+    name: '焦糖黑糖厚珠',
+    desc: '手炒黑糖慢熬 Q 彈珍珠，搭配濃厚鮮乳，療癒感滿分。',
+    priceM: 70,
+    priceL: 80,
+    tags: ['黑糖系', '人氣'],
+    color: '#6b3e26',
+    foam: false,
+    pearls: true,
+    quote: '忙碌了一整天，給自己一點扎實的甜。',
   },
   {
-    name: '文山青茶',
-    category: 'tea',
-    desc: '輕發酵原茶，前段花香明顯，入口清爽解膩。',
-    priceM: 35,
-    priceL: 40,
-    tags: ['經典'],
+    name: '莓果玫瑰氣泡',
+    desc: '無咖啡因洛神莓果與玫瑰花露，氣泡細緻、帶微醺夜色感。',
+    priceM: 65,
+    priceL: 75,
+    tags: ['無咖啡因', '微醺感'],
+    color: '#8f2948',
+    foam: false,
+    pearls: false,
+    quote: '不喝酒的夜晚，也能擁有迷人的微醺氛圍。',
   },
   {
-    name: '柚香四季春',
-    category: 'fruit',
-    desc: '新鮮紅柚果粒搭配現萃四季春，酸甜平衡、果香明亮。',
-    priceM: 55,
-    priceL: 65,
-    tags: ['人氣'],
+    name: '焙烤烏龍拿鐵',
+    desc: '低溫慢焙烏龍茶底結合小農鮮乳，溫潤不苦澀、香氣沉穩。',
+    priceM: 65,
+    priceL: 75,
+    tags: ['濃茶', '深夜推薦'],
+    color: '#8a6240',
+    foam: true,
+    pearls: true,
+    quote: '沉穩的焙火香，最適合深夜獨處或聊天。',
   },
   {
-    name: '青檸桂花烏龍',
-    category: 'fruit',
-    desc: '手榨屏東檸檬汁揉合桂花烏龍，尾韻帶出細緻花香。',
-    priceM: 55,
-    priceL: 65,
-    tags: ['清爽'],
-  },
-  {
-    name: '洛神桑椹露',
-    category: 'fruit',
-    desc: '慢火熬煮洛神花與桑椹果醬，酸香柔和、色澤紅潤。',
-    priceM: 55,
-    priceL: 65,
-    tags: ['無咖啡因'],
-  },
-  {
-    name: '紅玉歐蕾',
-    category: 'milk',
-    desc: '厚實紅玉茶湯融合台灣小農鮮乳，溫潤不膩口。',
+    name: '桂花蜂蜜柚茶',
+    desc: '清香桂花蜜與紅柚果粒，清爽解膩且完全無咖啡因。',
     priceM: 60,
     priceL: 70,
-    tags: ['招牌'],
+    tags: ['無咖啡因', '清爽'],
+    color: '#d4a348',
+    foam: false,
+    pearls: false,
+    quote: '清爽沒有負擔，讓今晚的好心情延續到明天。',
   },
   {
-    name: '焙茶鮮奶',
-    category: 'milk',
-    desc: '低溫慢焙烏龍茶葉搭配鮮乳，散發迷人堅果焙火香。',
-    priceM: 60,
-    priceL: 70,
-    tags: ['人氣'],
+    name: '可可布蕾奶霜',
+    desc: '濃郁法式可可與炙燒布蕾奶霜，入口綿密滑順。',
+    priceM: 75,
+    priceL: 85,
+    tags: ['厚奶蓋', '限量'],
+    color: '#523225',
+    foam: true,
+    pearls: false,
+    quote: '今晚就放縱一次，享受這杯深夜限定的濃醇。',
   },
 ];
 
+// Render 6 featured drink cards (no filter)
 const menuGrid = document.getElementById('menu-grid');
-const filterButtons = document.querySelectorAll('.filter-btn');
-const menuToggle = document.querySelector('.menu-toggle');
-const primaryNav = document.getElementById('primary-nav');
-
-function renderMenu(category = 'all') {
-  const filtered =
-    category === 'all' ? drinks : drinks.filter((item) => item.category === category);
-
-  menuGrid.innerHTML = filtered
+if (menuGrid) {
+  menuGrid.innerHTML = drinks
     .map(
       (item) => `
         <article class="drink-card">
           <div>
             <div class="drink-top">
               <h3 class="drink-name">${item.name}</h3>
-              <div class="drink-tags">
-                ${item.tags.map((tag) => `<span class="tag">${tag}</span>`).join('')}
-              </div>
+              <span class="drink-color-dot" style="background:${item.color}" aria-hidden="true"></span>
+            </div>
+            <div class="drink-tags">
+              ${item.tags.map((t) => `<span class="tag">${t}</span>`).join('')}
             </div>
             <p class="drink-desc">${item.desc}</p>
           </div>
@@ -101,18 +98,9 @@ function renderMenu(category = 'all') {
     .join('');
 }
 
-filterButtons.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const filter = btn.dataset.filter;
-    filterButtons.forEach((b) => {
-      const active = b === btn;
-      b.classList.toggle('is-active', active);
-      b.setAttribute('aria-selected', String(active));
-    });
-    renderMenu(filter);
-  });
-});
-
+// Mobile nav toggle
+const menuToggle = document.querySelector('.menu-toggle');
+const primaryNav = document.getElementById('primary-nav');
 if (menuToggle && primaryNav) {
   menuToggle.addEventListener('click', () => {
     const isOpen = primaryNav.classList.toggle('is-open');
@@ -129,6 +117,39 @@ if (menuToggle && primaryNav) {
   });
 }
 
-renderMenu('all');
-initDrinkShowcase(document.getElementById('drink-showcase'), drinks);
-initCatchGame(document.getElementById('catch-game'));
+// Lucky draw interaction
+const drawBtn = document.getElementById('draw-btn');
+const drawResult = document.getElementById('draw-result');
+const drawCopyBtn = document.getElementById('draw-copy-btn');
+const DISCOUNT_CODE = 'NIGHT15';
+
+if (drawBtn && drawResult && drawCopyBtn) {
+  drawBtn.addEventListener('click', () => {
+    const pick = drinks[Math.floor(Math.random() * drinks.length)];
+    drawResult.innerHTML = `
+      <span class="tag">今晚幸運特調</span>
+      <h3 class="draw-drink-name">${pick.name}</h3>
+      <p class="draw-quote">「${pick.quote}」</p>
+      <code class="draw-code">${DISCOUNT_CODE}</code>
+    `;
+    drawCopyBtn.hidden = false;
+    drawCopyBtn.textContent = `複製折扣碼 ${DISCOUNT_CODE}`;
+    drawBtn.textContent = '再抽一次';
+  });
+
+  drawCopyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(DISCOUNT_CODE);
+      drawCopyBtn.textContent = '已複製折扣碼！';
+      setTimeout(() => {
+        drawCopyBtn.textContent = `複製折扣碼 ${DISCOUNT_CODE}`;
+      }, 1800);
+    } catch {
+      drawCopyBtn.textContent = DISCOUNT_CODE;
+    }
+  });
+}
+
+// 3D showcase & runner game
+initDrinkShowcase(drinks);
+initRunnerGame(document.getElementById('runner-game'));
