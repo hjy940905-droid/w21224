@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>夜飲社 NOCTEA｜入夜之後，把溫柔留給這一杯</title>
+    <meta
+      name="description"
+      content="夜飲社 NOCTEA — 主打厚奶蓋、黑糖珍珠與深夜無咖啡因花果特調的潮流飲料品牌。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/w21224/assets/index-De1GlSU_.js"></script>
+    <link rel="stylesheet" crossorigin href="/w21224/assets/index-DXgrdtjT.css">
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a href="#top" class="brand" aria-label="夜飲社 NOCTEA 首頁">
+          <span class="brand-mark" aria-hidden="true">夜</span>
+          <span class="brand-text">
+            <span class="brand-zh">夜飲社</span>
+            <span class="brand-en">NOCTEA</span>
+          </span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="開啟選單"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="primary-nav" id="primary-nav" aria-label="主導覽">
+          <a href="#showcase">3D 展示</a>
+          <a href="#menu">主打特調</a>
+          <a href="#runner">小編衝衝衝</a>
+          <a href="#draw">今晚抽杯</a>
+          <a href="#stores">門市資訊</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero / 3D Night Showcase -->
+      <section class="hero" id="showcase">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">LATE-NIGHT SPECIALTY DRINKS</p>
+            <h1 class="hero-title">入夜之後，<br />把溫柔留給這一杯。</h1>
+            <p class="hero-desc">
+              綿密海鹽厚奶蓋、手炒黑糖珍珠與無咖啡因花果特調。拖曳右側 3D 杯身 360° 旋轉，近距離欣賞每一杯夜間特調的層次。
+            </p>
+
+            <div class="showcase-info" id="showcase-info">
+              <div class="showcase-tags" id="showcase-tags"></div>
+              <h2 class="showcase-name" id="showcase-name">琥珀海鹽奶蓋</h2>
+              <p class="showcase-desc" id="showcase-desc"></p>
+              <p class="showcase-price" id="showcase-price"></p>
+
+              <div class="showcase-controls">
+                <button class="btn btn-ghost" id="showcase-prev" type="button">← 上一杯</button>
+                <span class="showcase-index" id="showcase-index">1 / 6</span>
+                <button class="btn btn-primary" id="showcase-next" type="button">下一杯 →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase-stage">
+            <div
+              class="showcase-canvas"
+              id="showcase-canvas"
+              role="img"
+              aria-label="可自由拖曳 360 度旋轉的 3D 夜色特調飲料杯"
+            ></div>
+            <p class="showcase-hint">拖曳左右旋轉 360°</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Menu (6 Featured Drinks, No Filter) -->
+      <section class="section menu-section" id="menu">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">SIGNATURE MENU</p>
+            <h2>夜間主打特調</h2>
+            <p class="section-subtitle">六款專為夜晚調配的風味，厚奶蓋、黑糖與無咖啡因花果一次收藏。</p>
+          </div>
+
+          <div class="menu-grid" id="menu-grid"></div>
+        </div>
+      </section>
+
+      <!-- Runner Game -->
+      <section class="section runner-section" id="runner">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">3D MINI GAME</p>
+            <h2>小編衝衝衝</h2>
+            <p class="section-subtitle">
+              點擊畫面或按空白鍵幫小編跳過路障、收集金幣，滿 <strong>100 分</strong> 解鎖折扣碼 <code>RUN10</code>！
+            </p>
+          </div>
+
+          <div class="runner-card" id="runner-game">
+            <div class="runner-hud">
+              <div class="runner-score-box">
+                <span>目前分數</span>
+                <strong id="runner-score">0</strong>
+                <small>/ 100 分</small>
+              </div>
+              <button class="btn btn-primary" id="runner-start-btn" type="button">開始衝刺</button>
+            </div>
+
+            <div class="runner-canvas" id="runner-canvas" role="application" aria-label="3D 小編衝衝衝跑酷遊戲"></div>
+
+            <p class="runner-status" id="runner-status">按下「開始衝刺」幫小編外送特調！</p>
+
+            <div class="runner-reward" id="runner-reward" hidden>
+              <div>
+                <span class="runner-reward-label">恭喜達標！折扣碼：</span>
+                <code class="draw-code">RUN10</code>
+              </div>
+              <button class="btn btn-ghost" id="runner-copy-btn" type="button">複製折扣碼 RUN10</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lucky Draw -->
+      <section class="section draw-section" id="draw">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">TONIGHT'S FORTUNE</p>
+            <h2>今晚運勢抽杯</h2>
+            <p class="section-subtitle">不確定今晚想喝什麼？點一下抽出你的幸運特調與專屬折扣碼。</p>
+          </div>
+
+          <div class="draw-card" id="draw-card">
+            <div class="draw-result" id="draw-result">
+              <p class="draw-placeholder">點擊下方按鈕，看看今晚哪一杯最適合你。</p>
+            </div>
+
+            <div class="draw-actions">
+              <button class="btn btn-primary btn-lg" id="draw-btn" type="button">抽一杯今晚特調</button>
+              <button class="btn btn-ghost" id="draw-copy-btn" type="button" hidden>複製折扣碼 NIGHT15</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stores -->
+      <section class="section stores-section" id="stores">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">NIGHT LOCATIONS</p>
+            <h2>深夜門市資訊</h2>
+            <p class="section-subtitle">以下為虛構門市資訊，僅供形象網站展示使用。</p>
+          </div>
+
+          <div class="store-grid">
+            <article class="store-card">
+              <h3>台北信義夜行店</h3>
+              <p class="store-meta">台北市信義區松壽路 11 巷 8 號</p>
+              <p class="store-meta">營業時間：16:00 – 01:00</p>
+              <p class="store-meta">電話：02-2700-0101</p>
+            </article>
+            <article class="store-card">
+              <h3>台中一中霓虹店</h3>
+              <p class="store-meta">台中市北區育才街 28 號</p>
+              <p class="store-meta">營業時間：16:00 – 01:00</p>
+              <p class="store-meta">電話：04-2220-0202</p>
+            </article>
+            <article class="store-card">
+              <h3>高雄駁二微醺店</h3>
+              <p class="store-meta">高雄市鹽埕區大勇路 12 號</p>
+              <p class="store-meta">營業時間：16:00 – 01:00</p>
+              <p class="store-meta">電話：07-5500-0303</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="footer-brand">夜飲社 NOCTEA</p>
+          <p class="footer-slogan">入夜之後，把溫柔留給這一杯。</p>
+        </div>
+        <div class="footer-links">
+          <a href="#showcase">3D 展示</a>
+          <a href="#menu">主打特調</a>
+          <a href="#draw">今晚抽杯</a>
+          <a href="#stores">門市資訊</a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>© 2026 夜飲社 NOCTEA（虛構品牌展示網站）</p>
+      </div>
+    </footer>
+
+  </body>
+</html>
